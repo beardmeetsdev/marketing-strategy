@@ -3,6 +3,9 @@ import { ChannelId } from '@/types';
 interface StrategyStep {
   title: string;
   detail: string;
+  script?: string;
+  prompt?: string;
+  screenshotInstructions?: string;
 }
 
 interface ChannelStrategy {
@@ -28,24 +31,29 @@ export function getStrategy(channelId: ChannelId, projectTitle: string, projectD
       ],
       contentSteps: [
         {
-          title: '1. Write a 3-second hook script',
-          detail: `Open with a pain point or surprising claim. Example: "I built an app that ${projectDesc.slice(0, 60)}... and it took me 2 weeks." Never start with "Hi guys" — start mid-action.`,
+          title: '1. Write your hook script',
+          detail: 'Record yourself saying this directly to camera. Keep it under 8 seconds. No intro — start mid-sentence.',
+          script: `Nobody talks about how hard it is to deal with the problem ${projectTitle} solves. I spent way too long dealing with it before I just built my own solution. Here's what changed.`,
         },
         {
-          title: '2. Generate your visuals with Replicate',
-          detail: `Go to replicate.com/minimax/video-01. Enter a prompt like: "screen recording of a clean mobile app called ${projectTitle}, smooth UI, dark mode, modern design". Download the MP4. Alternatively use flux-schnell to generate 4-5 still frames and stitch them in CapCut (free).`,
+          title: '2. Generate your thumbnail frame with Replicate',
+          detail: `Go to replicate.com/black-forest-labs/flux-schnell. Paste the prompt below. Download the image. Use it as your video cover frame in TikTok Studio under "Choose cover".`,
+          prompt: `Clean minimal app store screenshot mockup, smartphone showing a dark mode mobile app called "${projectTitle}", glowing UI elements, gradient background purple to black, professional product photo, no people, 9:16 vertical`,
         },
         {
-          title: '3. Add voiceover',
-          detail: `Use replicate.com/suno-ai/bark. Paste your script (keep it under 60 words). Select a confident English voice. Download the audio file. In CapCut: import your visuals → add audio → auto-caption.`,
+          title: '3. Capture your real app screenshots',
+          detail: 'Record short screen clips from your actual app — do NOT use AI for these. Use your phone or simulator screen recording.',
+          screenshotInstructions: `Record short screen clips (3–5 seconds each) of:\n1. Opening ${projectTitle} — the splash or home screen\n2. The main feature of ${projectTitle} in action (the moment it solves the problem)\n3. A before/after or "problem solved" moment\n4. Any settings, profile, or detail screen that shows polish and care`,
         },
         {
-          title: '4. Structure the video (30–45 seconds)',
-          detail: `0–3s: Hook. 3–15s: Show the problem. 15–35s: Show ${projectTitle} solving it (screen recording or AI video). 35–45s: Clear CTA — "Link in bio to try it free". Use CapCut templates to add text overlays and transitions.`,
+          title: '4. Record your voiceover',
+          detail: 'Go to replicate.com/suno-ai/bark. Select the "announcer" voice. Paste the script below. Download the MP3 and import into CapCut.',
+          script: `I was fed up with the same problem every single day. So I built ${projectTitle}. ${projectDesc.slice(0, 80)}. And now? It just works. Try it free — link in bio.`,
         },
         {
-          title: '5. Export and post natively',
-          detail: `Export at 1080x1920 (9:16). Post directly in the TikTok app — never re-upload from another platform as TikTok penalises watermarks. Write a 1-line caption ending with a question to drive comments.`,
+          title: '5. Write your caption',
+          detail: 'Paste this as your TikTok caption. The question at the end drives comments which boost the algorithm.',
+          script: `Built ${projectTitle} to solve a problem nobody else was fixing 🔧\n\n${projectDesc.slice(0, 100)}\n\nLink in bio to try it free ⬆️\n\nHave you ever had to build your own tool because nothing else existed? 👇`,
         },
       ],
       postingSchedule: '3–5 times per week. Best times: 7–9am or 7–9pm in your target timezone. Post consistently for 4 weeks before judging results.',
@@ -69,24 +77,29 @@ export function getStrategy(channelId: ChannelId, projectTitle: string, projectD
       ],
       contentSteps: [
         {
-          title: '1. Plan two video formats',
-          detail: `Long-form (8–15 min): "I built ${projectTitle} from scratch — here's everything I learned". Short (under 60s, posted as YouTube Shorts): "The #1 problem ${projectTitle} solves in 30 seconds". Start with Shorts to build momentum without needing high production.`,
+          title: '1. Plan your two launch videos',
+          detail: 'Start with the Short (under 60s) to build momentum fast. Script it below — record to camera or do a screen recording with voiceover.',
+          script: `Long-form title: "I built ${projectTitle} from scratch — here's everything I learned"\n\nShorts script (under 60s):\n"The biggest problem I kept running into was [problem]. I tried everything. Nothing worked. So I built ${projectTitle}. ${projectDesc.slice(0, 80)}. Here's a 30-second demo." [show screen recording] "Link in the description."`,
         },
         {
-          title: '2. Record your screen with OBS (free)',
-          detail: `Download OBS Studio (free). Set resolution to 1920x1080. Record yourself demoing ${projectTitle} live. Speak naturally — don't script everything, just demo the key flows. Aim for 8-12 minutes for the main video.`,
+          title: '2. Generate your thumbnail background with Replicate',
+          detail: `Go to replicate.com/black-forest-labs/flux-schnell. Paste the prompt. Download. Open Canva → YouTube Thumbnail (1280×720) → drop in the image → add bold text like "I Built This In 2 Weeks".`,
+          prompt: `Bold tech YouTube thumbnail background, dramatic lighting, dark gradient, glowing neon accents, clean minimal UI elements floating in space, no text, no people, cinematic, 16:9`,
         },
         {
-          title: '3. Create your thumbnail with Replicate + Canva',
-          detail: `Go to flux-schnell on Replicate. Prompt: "bold tech youtube thumbnail, bright colours, clean UI screenshot, dramatic lighting, no text". Download. Open Canva (free) → YouTube Thumbnail template → drop in the image → add large bold text like "I Built This In 2 Weeks" → add a shocked/excited face photo of yourself (optional but increases CTR by ~30%).`,
+          title: '3. Capture your real app for the video',
+          detail: 'Use OBS Studio (free) to record your screen at 1920×1080. These clips are the core of your video — do not use AI-generated app footage.',
+          screenshotInstructions: `Screen record these flows in ${projectTitle}:\n1. The complete onboarding or first-run experience\n2. The main feature being used from start to finish\n3. Any "aha moment" — where the app delivers its core value\n4. Settings or customisation screen showing depth\n5. Any data, stats, or output screen showing a result`,
         },
         {
-          title: '4. Edit in DaVinci Resolve (free)',
-          detail: `Import your screen recording. Cut all pauses longer than 1 second. Add captions (DaVinci has auto-caption). Add an intro card (5 seconds max). Add chapter markers in the description. Export H.264 at 1080p.`,
+          title: '4. Write your video title and description',
+          detail: 'Paste this title and description into YouTube. The first two lines of the description are shown before "Show more" — make them count.',
+          script: `Title: I Built ${projectTitle} in [X] Weeks — Full Build & Launch Story\n\nDescription line 1: I built ${projectTitle} to solve a problem I was tired of ignoring — ${projectDesc.slice(0, 80)}.\nDescription line 2: In this video I walk through the full process: the idea, the build, the launch, and what happened.\n\nChapters:\n0:00 The problem I was solving\n1:30 Why I decided to build ${projectTitle}\n3:00 The tech stack I chose\n6:00 Building the core feature\n9:00 Launch day results\n\n🔗 Try ${projectTitle}: [your link here]`,
         },
         {
-          title: '5. Optimise for search (SEO)',
-          detail: `Title formula: "[Number/Hook] + [Keyword] + [Benefit]". Example: "I Built a ${projectTitle} App in 14 Days (Full Process)". In description: first 2 lines must contain your main keyword. Add 3 chapters. Link to your app/site. Tags: use TubeBuddy (free tier) to find low-competition tags.`,
+          title: '5. Optimise title, tags and end screen',
+          detail: 'Add this exact end screen script to your last 20 seconds. Use TubeBuddy (free tier) for tag suggestions.',
+          script: `End screen voiceover: "If you found this useful, subscribe — I post weekly build updates on ${projectTitle}. And if you want to try it yourself, the link is in the description. See you in the next one."`,
         },
       ],
       postingSchedule: 'Long-form: 1 per week minimum. Shorts: 3–5 per week. Publish on Tuesday, Wednesday or Thursday between 12pm–4pm for best initial performance.',
@@ -110,24 +123,29 @@ export function getStrategy(channelId: ChannelId, projectTitle: string, projectD
       ],
       contentSteps: [
         {
-          title: '1. Create 3 Reel formats',
-          detail: `Format A — Problem/Solution (30s): "Struggling with X? I built ${projectTitle} to fix it" + quick demo. Format B — Build in public (60s): time-lapse of you building a feature. Format C — Tutorial (45s): "How to do X with ${projectTitle} in under 1 minute".`,
+          title: '1. Script your Reel hook',
+          detail: 'Record this to camera or as a voiceover over your screen recording. The first 2 seconds determine if people keep watching.',
+          script: `"Struggling with [problem your app solves]? I built ${projectTitle} to fix it — here's a 30-second demo." [cut to screen recording of the key feature]`,
         },
         {
-          title: '2. Generate visuals with Replicate',
-          detail: `On flux-schnell, prompt: "clean minimal mobile app UI, ${projectTitle}, modern design, soft gradient background, product mockup, professional". Generate 5 variants. Use the best 3 as carousel posts. For video, use minimax/video-01 with a screen capture style prompt.`,
+          title: '2. Capture your real app for the Reel',
+          detail: 'Do NOT use AI for the app footage. Record your actual screen on your phone or simulator.',
+          screenshotInstructions: `Record these clips from ${projectTitle} (3–5 seconds each, portrait/vertical 9:16):\n1. Opening the app for the first time — home or dashboard screen\n2. The key feature working in real-time\n3. The "result" moment — what the user gets out of it\n4. Any visual that shows the app is polished (animations, transitions, clean UI)`,
         },
         {
-          title: '3. Design carousel posts in Canva',
-          detail: `Carousels get 3x more engagement than single images. Template: Slide 1 = bold hook ("5 things ${projectTitle} does that you didn't know"). Slides 2–5 = one tip per slide. Slide 6 = CTA ("Follow for more" + link in bio). Use consistent brand colours throughout.`,
+          title: '3. Generate Reel background / overlay with Replicate',
+          detail: `Go to replicate.com/black-forest-labs/flux-schnell. Paste the prompt. Use the output as a background card or intro frame in CapCut.`,
+          prompt: `Clean minimal mobile app promotional graphic, smartphone floating, dark gradient background, soft purple and blue glow, app called "${projectTitle}", modern product aesthetic, 9:16 vertical, no text overlay`,
         },
         {
-          title: '4. Assemble Reels in CapCut',
-          detail: `Import AI video clips or screen recordings. Keep each clip under 3 seconds for fast-paced feel. Add text overlays on every scene. Use a trending audio track (search "viral" in CapCut audio). Export 1080x1920. Do NOT add a TikTok watermark if cross-posting — IG penalises this.`,
+          title: '4. Write your carousel post',
+          detail: 'Create this as a 6-slide carousel in Canva. Big text, one idea per slide. Upload each slide as an image in the Instagram carousel post.',
+          script: `Slide 1: "5 things ${projectTitle} does that will save you hours 🧵"\nSlide 2: "1. [Core feature] — no more doing [tedious thing] manually"\nSlide 3: "2. [Feature 2] — [one-line benefit]"\nSlide 4: "3. [Feature 3] — [one-line benefit]"\nSlide 5: "4. [Feature 4] — [one-line benefit]"\nSlide 6: "5. It's free to try → link in bio 🔗"\n\nCaption: "${projectTitle} exists because I was tired of [problem]. What feature surprised you most? 👇"`,
         },
         {
-          title: '5. Post with a keyword-rich caption',
-          detail: `First line = hook (shows in feed before "more"). Then 3–4 sentences about the value. Then a question. Then hashtags (mix of large, medium and niche). Tag relevant accounts. Use location if applicable.`,
+          title: '5. Write your Reel caption',
+          detail: 'Paste this as your Reel caption. First line shows in the feed without tapping "more" — make it the hook.',
+          script: `Built ${projectTitle} because [problem] was costing me hours every week 😤\n\n${projectDesc.slice(0, 100)}\n\nFull demo in the video 👆 | Try it free — link in bio 🔗\n\nWhat would you use ${projectTitle} for? Drop it below 👇`,
         },
       ],
       postingSchedule: 'Reels: 4–5 per week. Carousels: 2–3 per week. Stories: daily (use polls, questions to drive engagement). Best times: 6–9am, 12–2pm, 7–9pm.',
@@ -150,23 +168,27 @@ export function getStrategy(channelId: ChannelId, projectTitle: string, projectD
       contentSteps: [
         {
           title: '1. Identify your target subreddits',
-          detail: `Search Reddit for communities related to your app's problem space. For ${projectTitle}: look for subreddits about the problem it solves, plus r/SideProject, r/Entrepreneur, r/indiehackers (website), r/webdev, r/SaaS. Check each subreddit's rules about self-promotion before posting.`,
+          detail: `Search Reddit for communities related to your app's problem space. Start with r/SideProject, r/Entrepreneur, r/SaaS, r/webdev, r/indiehackers. Spend 1–2 weeks genuinely helping people before any promotion post.`,
         },
         {
-          title: '2. Build karma first (1–2 weeks)',
-          detail: `Don't post your app immediately on a fresh account — you'll get shadowbanned. Spend 1–2 weeks genuinely commenting and helping in your target subreddits. Answer questions, give advice, share knowledge. Aim for 100+ comment karma before any promotional post.`,
+          title: '2. Write your "Show Reddit" launch post',
+          detail: 'Post this on r/SideProject. Be present in comments for the first 2 hours and reply to everything.',
+          script: `Title: I built ${projectTitle} after [time] of dealing with [problem] — here's what I learned\n\nBody:\nHey r/SideProject 👋\n\nI've been dealing with [problem] for [time]. Tried the existing tools, none of them quite did what I needed. So I built ${projectTitle}.\n\n${projectDesc}\n\nThe toughest part was [honest challenge you faced]. Here's what the app looks like: [attach your screenshots]\n\nI'd love feedback from this community — especially on [specific question, e.g. pricing/onboarding/feature set].\n\nYou can try it at [your link] — it's free to start. No card required.\n\nHappy to answer any questions in the comments!`,
         },
         {
-          title: '3. Write a "Show HN / Show Reddit" post',
-          detail: `Title formula: "I built [app] to solve [specific problem] — [impressive stat or story]". Example: "I built ${projectTitle} after spending 40 hours doing X manually. Here's what I learned." Body: tell the story of why you built it. Include 2–3 screenshots (generate clean ones with flux-schnell). End with an invitation to try it, not a hard sell.`,
+          title: '3. Write a value-first niche post',
+          detail: 'Post this in the subreddit most closely related to the problem your app solves. Do NOT mention the app in the post — only in a comment if asked.',
+          script: `Title: I spent [X hours/weeks] figuring out how to [solve the problem ${projectTitle} solves] — here's the full breakdown\n\nBody:\nThis took me way longer than it should have, so I'm sharing everything so you don't have to go through the same pain.\n\n[Share 3–5 genuinely useful tips about the problem space, without referencing your app at all]\n\nHope this saves someone some time. Happy to answer questions.`,
         },
         {
-          title: '4. Post on r/SideProject launch day',
-          detail: `r/SideProject is the most welcoming community for launches. Post: "Launching ${projectTitle} today — [one sentence on what it does and who it's for]". Add a screenshot. Be present in comments for the first 2 hours to reply to every response.`,
+          title: '4. Write your r/SideProject launch day post',
+          detail: 'Post this on launch day alongside your main post. Shorter and more casual — this community appreciates directness.',
+          script: `Title: Launching ${projectTitle} today — ${projectDesc.slice(0, 80)}\n\nBody:\nHey! After [time] of building, I'm finally launching ${projectTitle} today.\n\nIt solves [one-sentence problem statement]. The core feature is [main feature].\n\n[Attach 2–3 screenshots of your real app]\n\nFree to try, no sign-up friction. Would love your honest feedback: [your link]`,
         },
         {
-          title: '5. Create value-first posts in niche subs',
-          detail: `In your niche subreddits, post genuinely helpful content that doesn't mention your app at all. Then, in a follow-up comment or separate post 1 week later, mention you built ${projectTitle} as a tool to solve the exact problem discussed. This gets far more upvotes than direct promotion.`,
+          title: '5. Generate a clean screenshot for your posts',
+          detail: `Go to replicate.com/black-forest-labs/flux-schnell. Paste this prompt to generate a hero image for your post if you don't have clean screenshots ready yet.`,
+          prompt: `Clean product screenshot mockup, mobile app called "${projectTitle}", minimal dark UI, floating smartphone, soft gradient background, professional SaaS aesthetic, no people, no watermarks`,
         },
       ],
       postingSchedule: 'Launch post: once on r/SideProject and once on your main niche subreddit. Ongoing: 2–3 value posts per week. Best times: Tuesday–Thursday, 9am–12pm EST.',
@@ -188,24 +210,29 @@ export function getStrategy(channelId: ChannelId, projectTitle: string, projectD
       ],
       contentSteps: [
         {
-          title: '1. Set up a #buildinpublic posting rhythm',
-          detail: `Tweet 5 types of content on rotation: (A) Milestone posts — "Just hit 100 users on ${projectTitle}!". (B) Behind the scenes — "Here's the biggest technical challenge I faced this week". (C) Stats/screenshots — actual numbers, even when small. (D) Questions — ask your followers what features they want. (E) Lessons learned — "What I'd do differently if I were starting ${projectTitle} again."`,
+          title: '1. Write your launch thread',
+          detail: 'Post this as a thread on X/Twitter. Each line break = new tweet. End tweet 1 with "(thread 🧵)" to signal there\'s more.',
+          script: `Tweet 1: I spent [X months] building ${projectTitle}. Here's the full story — what worked, what failed, and what I'd do differently. (thread 🧵)\n\nTweet 2: The problem: [describe the specific pain point]. I kept running into it. Existing tools didn't cut it.\n\nTweet 3: So I decided to build my own. ${projectDesc.slice(0, 100)}\n\nTweet 4: The first version was terrible. [honest failure or setback]. I almost gave up.\n\nTweet 5: Then I figured out [key insight or breakthrough]. That changed everything.\n\nTweet 6: Here's what ${projectTitle} does today: [feature 1], [feature 2], [feature 3].\n\nTweet 7: [Attach your best app screenshot here]\n\nTweet 8: It's live now. Free to try — no card required. [your link]\n\nTweet 9: If you found this useful, an RT would genuinely help a solo dev trying to find their first 100 users. 🙏`,
         },
         {
-          title: '2. Write a launch thread',
-          detail: `Thread format (8–12 tweets): Tweet 1 = hook + result. Tweet 2 = "Here's the story". Tweets 3–8 = the journey (problem, building, failures, breakthrough). Tweet 9 = what you built and for whom. Tweet 10 = where to find it. Tweet 11 = ask for RTs. Keep each tweet under 200 characters and end tweet 1 with "(thread 🧵)".`,
+          title: '2. Generate your announcement image with Replicate',
+          detail: `Go to replicate.com/black-forest-labs/flux-schnell. Paste this prompt. Download the image and attach it to your launch tweet for 2x engagement.`,
+          prompt: `Clean product announcement image, dark background with purple gradient, smartphone showing a minimal dark app UI, app called "${projectTitle}", glowing interface elements, soft lens flare, professional tech aesthetic, no text, no people`,
         },
         {
-          title: '3. Create visual assets with Replicate',
-          detail: `Use flux-schnell on Replicate. Prompt: "clean product announcement image, ${projectTitle} app screenshot, minimal design, dark background, glowing UI elements, tech aesthetic". Use as the image on your launch tweet. Images get 2x more engagement than text-only tweets.`,
+          title: '3. Capture your real app for Twitter',
+          detail: 'Take these specific screenshots from your actual app to use in tweets — real UI builds far more trust than AI-generated screens.',
+          screenshotInstructions: `Take these screenshots from ${projectTitle} (ideal size: 1200×675 for landscape or 1080×1350 for portrait):\n1. The main dashboard or home screen — shows what users see first\n2. The key feature in action — the most impressive thing ${projectTitle} does\n3. A before/after or "result" state — shows the value delivered\n4. Any graph, data, or stat screen if applicable — numbers = credibility`,
         },
         {
-          title: '4. Engage with the #buildinpublic community daily',
-          detail: `Every morning, spend 10 minutes replying to the top 5 #buildinpublic tweets. Leave genuinely helpful comments — not "great post!" Add your perspective. Tag @levelsio, @marc_louvion and other prolific build-in-public creators when your content is relevant. This gets you noticed by their large audiences.`,
+          title: '4. Write your daily #buildinpublic tweets',
+          detail: 'Use these 5 tweet templates on rotation. Personalise the brackets. These perform best posted between 8–10am.',
+          script: `Option A (milestone): "Just hit [metric] on ${projectTitle}. Small number, but real. 📈 Building in public because the journey matters as much as the destination. #buildinpublic"\n\nOption B (behind the scenes): "The hardest part of building ${projectTitle} wasn't the code. It was [non-technical challenge]. Here's what I learned 🧵"\n\nOption C (stats): "Week [X] of building ${projectTitle}: [specific metric up], [specific metric down], [lesson learned]. Raw numbers below 👇"\n\nOption D (question): "Hey devs — what's the biggest friction you hit when [problem your app solves]? Trying to make ${projectTitle} actually solve this properly."\n\nOption E (lesson): "What I'd do differently if I started ${projectTitle} from scratch: [specific honest lesson]. The obvious thing nobody tells you."`,
         },
         {
-          title: '5. Pin and convert',
-          detail: `Pin your best-performing tweet (usually the launch thread). Add your app link to your bio with a one-line CTA. Use Twitter/X analytics to see which tweet types get the most link clicks — double down on those.`,
+          title: '5. Set up your pinned tweet and bio',
+          detail: 'Update your Twitter bio and pin your launch thread. Copy this bio template.',
+          script: `Bio: Building ${projectTitle} in public 🛠️ | ${projectDesc.slice(0, 60)} | Sharing the real numbers every week\n\nPinned tweet CTA (add to the last tweet in your thread): "Following along makes a huge difference for an indie dev. Hit follow if you want to see where this goes 👆"`,
         },
       ],
       postingSchedule: '2–4 tweets per day. Threads once per week. Best times: 8–10am, 12–1pm, 5–7pm in your target timezone (usually EST or GMT).',
@@ -228,24 +255,29 @@ export function getStrategy(channelId: ChannelId, projectTitle: string, projectD
       ],
       contentSteps: [
         {
-          title: '1. Prepare your PH listing assets (2 weeks before)',
-          detail: `You need: a 240x240 logo (clean, transparent background — use rembg on Replicate to strip background), a tagline (under 60 chars: what it does + for whom), a 1280x800 gallery image (generate with flux-schnell), and a 30-second demo video (use minimax/video-01 to create a screen-demo-style clip). Write your "About" copy: 3 paragraphs — the problem, your solution, and a personal note about why you built it.`,
+          title: '1. Write your PH tagline and "About" copy',
+          detail: 'Log into producthunt.com and start your listing. Paste the tagline (under 60 chars) and About copy below directly into the fields.',
+          script: `Tagline (pick one, under 60 chars):\n"${projectDesc.slice(0, 55)}"\nOR: "${projectTitle} — [what it does] for [who it's for]"\n\nAbout copy:\nParagraph 1 (the problem): I kept running into [problem]. Every existing tool was either too complex, too expensive, or just didn't do the one thing I actually needed.\n\nParagraph 2 (the solution): So I built ${projectTitle}. ${projectDesc} It's designed to be the simplest possible way to [core outcome].\n\nParagraph 3 (personal note): I'm a solo developer and this has been [X] months of evenings and weekends. I'd genuinely love your feedback — especially on [specific area]. Try it free at [your link].`,
         },
         {
-          title: '2. Build your hunter network (1–2 weeks before)',
-          detail: `Post in r/SideProject, #buildinpublic on Twitter, and your email list (if you have one): "Launching ${projectTitle} on Product Hunt next [weekday]. Would love your support!" Ask 20–30 people to be notified. Find a Hunter with 500+ followers to hunt your product — post in the "Looking for a Hunter" PH discussion thread.`,
+          title: '2. Generate your PH gallery image with Replicate',
+          detail: `Go to replicate.com/black-forest-labs/flux-schnell. Paste this prompt. Download the 1280×800 image and use it as your first gallery image in your PH listing.`,
+          prompt: `Professional SaaS product gallery image, 1280x800, clean dark background, smartphone and desktop mockups side by side showing a minimal app UI, app called "${projectTitle}", gradient from deep purple to black, glowing interface, no text overlay, product hunt style`,
         },
         {
-          title: '3. Choose your launch day and time',
-          detail: `Best day: Tuesday or Wednesday. Worst day: Monday or Friday. Launch at exactly 00:01 PST (Product Hunt resets at midnight PST). This gives you the full 24-hour cycle. Set a phone alarm. Do NOT launch on the same day as a major Apple/Google event.`,
+          title: '3. Capture real app screens for your PH gallery',
+          detail: 'Product Hunt allows up to 5 gallery images. Use your real app screenshots — they convert far better than AI mockups because PH users are sophisticated.',
+          screenshotInstructions: `Take these screenshots from ${projectTitle} at exactly 1280×800 (use browser zoom + screenshot tool or a tool like CleanShot):\n1. Main dashboard / home screen — first thing a new user sees\n2. Core feature in action — the thing that makes ${projectTitle} worth using\n3. A result or output screen — what did using the app produce?\n4. Any secondary feature that shows depth\n5. Mobile view if applicable — shows you thought about all platforms`,
         },
         {
-          title: '4. Launch day execution',
-          detail: `At 00:01 PST: post your listing. Immediately post in all your communities (Twitter, Reddit, Discord, email list). Message your personal network directly — even just "hey, I launched today, would mean a lot if you checked it out: [link]". Be online all day replying to every PH comment within minutes. Comment quality matters for ranking.`,
+          title: '4. Write your outreach messages',
+          detail: 'Send these messages to your network in the 48 hours before launch. Personalise the name. Do NOT ask for upvotes — PH can penalise this.',
+          script: `DM template for friends/network:\n"Hey [name] — I'm launching ${projectTitle} on Product Hunt on [day]. It's [one sentence on what it does]. Would mean a lot if you checked it out and left a comment with your thoughts: [PH link]. No pressure at all!"\n\nTwitter/community post (24h before launch):\n"Launching ${projectTitle} on Product Hunt tomorrow at midnight PST 🚀 It [one sentence value prop]. Would love for you to check it out when it goes live — I'll post the link tomorrow morning."`,
         },
         {
-          title: '5. Post-launch follow-up',
-          detail: `Within 24 hours: post a "thank you" tweet tagging everyone who upvoted. Write a "what I learned from my PH launch" blog post — these get re-shared heavily. Update your README and website with the "Featured on Product Hunt" badge. Follow up with every commenter who asked a question.`,
+          title: '5. Write your Maker comment',
+          detail: 'This is the most-read text on your PH listing. Post it as a comment immediately after launch. It appears pinned at the top.',
+          script: `Hi Product Hunt! 👋 I'm [your name], the solo developer behind ${projectTitle}.\n\nI built this because [personal story — 2–3 sentences about the problem you personally faced].\n\n${projectDesc}\n\nThe core features that took the longest to get right:\n• [Feature 1] — [why it matters]\n• [Feature 2] — [why it matters]\n• [Feature 3] — [why it matters]\n\nIt's completely free to try — no credit card, no annoying onboarding. I'd genuinely love to hear what you think, especially [specific feedback you want]. Drop a comment or DM me directly — I read everything.\n\nThank you for being here 🙏`,
         },
       ],
       postingSchedule: 'One concentrated launch day. Prep 2 weeks ahead. Post-launch follow-up content for 1 week after.',
@@ -267,24 +299,29 @@ export function getStrategy(channelId: ChannelId, projectTitle: string, projectD
       ],
       contentSteps: [
         {
-          title: '1. Write a personal launch story post',
-          detail: `LinkedIn rewards personal, vulnerable posts. Format: Line 1 = surprising statement or result ("I quit my job and spent 3 months building ${projectTitle}."). Line 2 = blank line. Lines 3–8 = the honest story — the problem you faced, the struggles, the breakthrough. Line 9 = what you built. Line 10 = link and CTA. End with a question. Do NOT use hashtags in the body — add 3–5 at the very end only.`,
+          title: '1. Write your personal launch story post',
+          detail: 'Paste this directly into LinkedIn as a new post. The blank line after the first sentence is intentional — LinkedIn truncates after the first line, so the hook must stand alone.',
+          script: `I spent [X months] building ${projectTitle}. Here's what nobody told me.\n\n[blank line]\n\n[Sentence 2: the specific problem] I kept running into [problem]. It was costing me [time/money/frustration].\n\nI looked for existing tools. Nothing quite worked. So I built my own.\n\n${projectDesc}\n\nThe hardest part wasn't the code. It was [honest non-technical challenge — shipping, finding users, self-doubt].\n\nBut here's what I learned: [genuine insight in one sentence].\n\nIf you deal with [problem], I'd love for you to try ${projectTitle}. It's free to start.\n\n[your link]\n\nWhat's the hardest part of [problem space] for you? Drop it in the comments — I read every reply.`,
         },
         {
-          title: '2. Create a product announcement carousel',
-          detail: `LinkedIn PDF carousels get 3–5x more reach than regular posts. Use Canva: create a 10-slide PDF. Slide 1 = bold hook. Slides 2–8 = one insight or feature per slide (big text, minimal words). Slide 9 = your story. Slide 10 = CTA with QR code linking to ${projectTitle}. Upload as a PDF, not images.`,
+          title: '2. Write your "What I Learned" article intro',
+          detail: 'Publish this as a LinkedIn Article (not a post — click "Write article" from the home feed). Articles rank on Google and build authority over time.',
+          script: `Article title: 5 Things I Learned Building ${projectTitle} as a Solo Developer\n\nIntro paragraph:\nBuilding ${projectTitle} took [X months]. Most of what I learned wasn't about code — it was about [broader lesson: shipping, users, prioritisation]. Here are the five things I wish I'd known before I started, and what I'd do differently.\n\nH2: 1. [Lesson title]\n[2–3 sentences with the real lesson, specific to ${projectTitle}]\n\nH2: 2. [Lesson title]\n[Continue for 5 lessons...]\n\nConclusion:\n${projectTitle} is live now. ${projectDesc.slice(0, 80)} If any of this resonates, I'd love for you to try it: [your link]. And if you've built something yourself, I'd genuinely like to hear what you learned.`,
         },
         {
-          title: '3. Generate professional visuals',
-          detail: `Use flux-schnell on Replicate. Prompt: "professional SaaS product announcement image, clean minimal UI, blue and white colour scheme, corporate tech aesthetic, ${projectTitle} dashboard mockup". Use this as your post header image for 2–3x engagement vs text-only posts.`,
+          title: '3. Generate a professional announcement image with Replicate',
+          detail: `Go to replicate.com/black-forest-labs/flux-schnell. Paste this prompt. Download and attach to your launch post as the featured image.`,
+          prompt: `Professional SaaS product announcement image, clean blue and white corporate tech aesthetic, minimal UI dashboard mockup, app called "${projectTitle}", soft shadows, white background with subtle gradient, no people, no text overlay, LinkedIn post style`,
         },
         {
-          title: '4. Post a "What I learned building X" article',
-          detail: `LinkedIn articles rank on Google. Write a 1,000-word article: "5 Things I Learned Building ${projectTitle} as a Solo Developer". Include real numbers, specific challenges, and genuine lessons. Publish via LinkedIn Articles (not a regular post). Share the article as a post with a 3-sentence teaser.`,
+          title: '4. Capture real app screens for LinkedIn',
+          detail: 'LinkedIn users are professional and sceptical — real screenshots build far more credibility than polished AI mockups.',
+          screenshotInstructions: `Take these screenshots from ${projectTitle} at 1200×627 (ideal LinkedIn image ratio):\n1. The main screen — what a logged-in user sees first\n2. The feature that delivers the most professional value\n3. Any reporting, analytics, or output screen (professionals love data)\n4. A settings or account screen showing it's a real, polished product`,
         },
         {
-          title: '5. Engage with relevant communities',
-          detail: `Search LinkedIn for posts about the problem ${projectTitle} solves. Leave detailed, helpful comments (not just "great post"). Connect with the post authors. In your connection request, reference their specific post. Over 4 weeks, this builds a warm audience before your next promotional post.`,
+          title: '5. Write a carousel PDF post',
+          detail: 'Create a 10-slide PDF in Canva and upload it as a document post. Use this slide structure — big text, minimal words per slide.',
+          script: `Slide 1: "The [problem] is costing you more than you think. Here's how to fix it with ${projectTitle} 👇"\nSlide 2: "The problem: [pain point in 1 sentence]"\nSlide 3: "What most people try: [common but inadequate solution]"\nSlide 4: "Why that doesn't work: [honest reason]"\nSlide 5: "What actually works: [your approach]"\nSlide 6: "Introducing ${projectTitle}: [tagline]"\nSlide 7: "Feature 1: [feature] → [benefit]"\nSlide 8: "Feature 2: [feature] → [benefit]"\nSlide 9: "Feature 3: [feature] → [benefit]"\nSlide 10: "Try it free → [your URL] | Questions? Comment below 👇"`,
         },
       ],
       postingSchedule: '3–4 posts per week. Best days: Tuesday, Wednesday, Thursday. Best times: 8–10am or 5–6pm. Never post on weekends — LinkedIn engagement drops 60%.',
@@ -306,24 +343,29 @@ export function getStrategy(channelId: ChannelId, projectTitle: string, projectD
       ],
       contentSteps: [
         {
-          title: '1. Plan 5 article types',
-          detail: `(A) "I built ${projectTitle} — here's the full technical stack and why I chose each piece". (B) "How to [do something] with ${projectTitle} — a complete guide". (C) "The biggest mistake I made building ${projectTitle}". (D) "Building ${projectTitle}: week 1 to week 12 — what changed". (E) "Why I chose [tech] over [tech alternative] for ${projectTitle}".`,
+          title: '1. Write your article titles and intro',
+          detail: 'Publish these as Dev.to articles one at a time. Paste the intro directly — it\'s ready to expand into the full article.',
+          script: `Article 1 title: "I Built ${projectTitle} — Full Technical Stack and Why I Chose Each Piece"\nIntro: "Last [month/week], I launched ${projectTitle}. ${projectDesc.slice(0, 80)}. In this post I'm going to break down every technical decision I made and, more importantly, why — including the mistakes I'd fix if I started over."\n\nArticle 2 title: "The Biggest Mistake I Made Building ${projectTitle} (And How to Avoid It)"\nIntro: "I spent [X weeks] on the wrong thing entirely. I built [feature/infrastructure] that I thought was essential and turned out to be completely irrelevant to what users actually needed from ${projectTitle}. Here's the full story."\n\nArticle 3 title: "How to [Solve the Core Problem] With ${projectTitle} — A Complete Guide"\nIntro: "This is the guide I wish had existed when I first ran into [problem]. By the end of this post you'll know exactly how to [outcome]. We'll use ${projectTitle} to do it, but the principles apply more broadly."\n\nArticle 4 title: "Building ${projectTitle}: Week 1 to Week [X] — What Actually Changed"\nIntro: "I kept a weekly log while building ${projectTitle}. Not the polished highlights — the real one. Here's what I thought I was building, what I actually built, and where the pivot happened."`,
         },
         {
-          title: '2. Generate your article header image',
-          detail: `Every Dev.to article needs a header image to stand out in the feed. Use flux-schnell on Replicate. Prompt: "developer blog header image, dark code editor background, glowing text, tech abstract, professional, wide format 1000x420". Download and use as your cover image.`,
+          title: '2. Generate your article header image with Replicate',
+          detail: `Go to replicate.com/black-forest-labs/flux-schnell. Paste this prompt. Download at 1000×420. Upload as your Dev.to article cover image.`,
+          prompt: `Developer blog header image, 1000x420, dark code editor background with subtle glow, abstract tech elements, purple and blue accent colours, clean and minimal, professional, no text, no people, wide banner format`,
         },
         {
-          title: '3. Write the article (aim for 800–1500 words)',
-          detail: `Structure: H1 = article title (include your main keyword). Introduction (2 para): state the problem and what the reader will learn. Main body: numbered sections or H2 headings every 200 words. Include real code snippets — Dev.to readers trust articles with actual code. Conclusion: summarise + CTA to try ${projectTitle} with your link. Add 4 tags in Dev.to's tag system.`,
+          title: '3. Capture real app screens for your articles',
+          detail: 'Dev.to readers are developers — they want to see real UIs, not marketing mockups. Take these screenshots from your actual running app.',
+          screenshotInstructions: `Take these screenshots from ${projectTitle} to embed in your Dev.to articles:\n1. The main screen — annotated with numbered callouts if possible\n2. A code snippet or config screen if relevant to the technical audience\n3. Before/after comparison showing what the app changes\n4. Any error state or edge case screen — developers appreciate you showing the hard parts\n5. A terminal/log output or build process if applicable to your stack`,
         },
         {
-          title: '4. Cross-post to Hashnode',
-          detail: `Hashnode lets you set a canonical URL pointing back to Dev.to (or your own blog). This means you get Hashnode's distribution without SEO penalty. Sign up for Hashnode, create your personal blog, and re-publish each article there. Set the canonical URL to the Dev.to version. This doubles your distribution effort for zero extra writing time.`,
+          title: '4. Write your article promotion tweets',
+          detail: 'Post each of these when you publish a new article. The first drives clicks; the second drives saves.',
+          script: `Tweet on publish day:\n"New post: I built ${projectTitle} and here's everything I learned the hard way 🧵\n\n[First 2 sentences of the article as a teaser]\n\nFull article: [Dev.to link]\n\n#buildinpublic #webdev #indiedev"\n\nTweet 3 days later:\n"Still getting good responses on my post about building ${projectTitle}. If you missed it — the bit about [specific insight] is the part people are quoting most: [link]"`,
         },
         {
-          title: '5. Promote each article',
-          detail: `When you publish: (1) Post the link to Twitter with a 2-sentence teaser. (2) Share in the #buildinpublic Discord. (3) Post to the relevant subreddit (e.g. r/webdev, r/javascript). (4) Add to your LinkedIn newsletter if you have one. Spread these over 48 hours to maximise reach from each channel.`,
+          title: '5. Cross-post to Hashnode with canonical URL',
+          detail: 'After publishing on Dev.to, re-publish each article on Hashnode. Set the canonical URL to the Dev.to link — this doubles distribution with zero SEO penalty.',
+          script: `Hashnode "Originally published at" field: paste your Dev.to article URL here.\n\nHashnode intro paragraph to add at the top:\n"This article was originally published on Dev.to. I'm cross-posting it here to reach the Hashnode community. ${projectTitle} is [one sentence]. Follow me here or on Twitter [@yourhandle] for weekly build updates."`,
         },
       ],
       postingSchedule: '1–2 articles per week. Best day to publish: Monday or Tuesday morning. Quality over quantity — a thorough 1,200-word post beats three shallow 400-word posts.',

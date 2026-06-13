@@ -8,6 +8,28 @@ import { getChannel } from '@/lib/channels';
 import { getStrategy } from '@/lib/strategies';
 import { Project, ChannelId } from '@/types';
 
+function CopyBlock({ label, content, mono = false }: { label: string; content: string; mono?: boolean }) {
+  const [copied, setCopied] = useState(false);
+  function copy() {
+    navigator.clipboard.writeText(content);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+  return (
+    <div className="mt-3 bg-neutral-950 border border-neutral-700 rounded-xl overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-neutral-700 bg-neutral-900">
+        <span className="text-xs font-medium text-neutral-400 uppercase tracking-wider">{label}</span>
+        <button onClick={copy} className="text-xs text-purple-400 hover:text-purple-300 font-medium transition-colors">
+          {copied ? '✓ Copied!' : 'Copy'}
+        </button>
+      </div>
+      <pre className={`px-4 py-3 text-sm text-neutral-200 whitespace-pre-wrap leading-relaxed ${mono ? 'font-mono' : 'font-sans'}`}>
+        {content}
+      </pre>
+    </div>
+  );
+}
+
 export default function ChannelPage() {
   const { id, channel } = useParams<{ id: string; channel: string }>();
   const [project, setProject] = useState<Project | null>(null);
@@ -86,6 +108,23 @@ export default function ChannelPage() {
             <div key={i} className="bg-neutral-800 rounded-xl p-5">
               <h3 className="font-bold text-neutral-100 mb-2">{step.title}</h3>
               <p className="text-neutral-400 text-sm leading-relaxed">{step.detail}</p>
+              {step.script && (
+                <CopyBlock label="📝 Script — ready to use" content={step.script} />
+              )}
+              {step.prompt && (
+                <CopyBlock label="⚡ Replicate Prompt — copy & paste" content={step.prompt} mono={true} />
+              )}
+              {step.screenshotInstructions && (
+                <div className="mt-3 bg-amber-950/40 border border-amber-600/40 rounded-xl overflow-hidden">
+                  <div className="flex items-center gap-2 px-4 py-2 border-b border-amber-600/30 bg-amber-900/20">
+                    <span className="text-amber-400">📱</span>
+                    <span className="text-xs font-medium text-amber-300 uppercase tracking-wider">Real App Screenshots</span>
+                  </div>
+                  <pre className="px-4 py-3 text-sm text-amber-100/80 whitespace-pre-wrap leading-relaxed font-sans">
+                    {step.screenshotInstructions}
+                  </pre>
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -147,3 +186,5 @@ function Section({ title, children, colour }: { title: string; children: React.R
     </div>
   );
 }
+
+
